@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Routine Express - Mr. Ayman Kamel</title>
+
+    <meta property="og:title" content="🚄 The Routine Express 🚄">
+    <meta property="og:description" content="اركب قطار العادات والمواعيد! 20 محطة متدرجة الصعوبة في المضارع البسيط.">
+    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/10b981.png&text=Routine+Express">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mr. Ayman Kamel English Educator">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --panel-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-width: 2px;
+            --error-color: #ef4444;
+            --success-color: #10b981;
+        }
+
+        body.theme-line1 { --bg-color: #022c22; --main-neon: #10b981; --neon-glow: rgba(16, 185, 129, 0.4); --panel-border: rgba(16, 185, 129, 0.3); }
+        body.theme-line2 { --bg-color: #0f172a; --main-neon: #3b82f6; --neon-glow: rgba(59, 130, 246, 0.4); --panel-border: rgba(59, 130, 246, 0.3); }
+        body.theme-line3 { --bg-color: #2e1065; --main-neon: #8b5cf6; --neon-glow: rgba(139, 92, 246, 0.4); --panel-border: rgba(139, 92, 246, 0.3); }
+        body.theme-line4 { --bg-color: #450a0a; --main-neon: #ef4444; --neon-glow: rgba(239, 68, 68, 0.4); --panel-border: rgba(239, 68, 68, 0.3); }
+        body.theme-line5 { --bg-color: #451a03; --main-neon: #f59e0b; --neon-glow: rgba(245, 158, 11, 0.4); --panel-border: rgba(245, 158, 11, 0.3); }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text-main); 
+            direction: rtl; 
+            overflow-x: hidden; 
+            min-height: 100vh;
+            transition: background-color 0.8s ease;
+        }
+
+        .main-container { 
+            width: 100%; max-width: 850px; margin: 30px auto; 
+            background: var(--panel-bg); 
+            border: 2px solid var(--panel-border);
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5), 0 0 30px var(--neon-glow); 
+            display: flex; flex-direction: column; position: relative; z-index: 1; 
+            overflow: hidden;
+            transition: border-color 0.8s ease, box-shadow 0.8s ease;
+        }
+
+        header { 
+            padding: 30px 20px 20px; text-align: center; color: #fff; 
+            border-bottom: 2px solid var(--panel-border); position: relative; 
+            background: rgba(0,0,0,0.2);
+            transition: border-color 0.8s ease;
+        }
+        
+        header img { 
+            width: 105px; height: 105px; object-fit: contain; background: #ffffff; 
+            padding: 5px; border-radius: 12px; border: 3px solid var(--main-neon); 
+            margin-bottom: 12px; cursor: pointer; transition: all 0.3s; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        header img:hover { transform: scale(1.05); box-shadow: 0 8px 25px var(--neon-glow);}
+        
+        header h1 { font-family: 'Outfit', sans-serif; font-size: 25px; margin: 0; color: var(--main-neon); font-weight: 900; transition: color 0.8s ease; direction: ltr; text-shadow: 0 0 10px var(--neon-glow);}
+        header p { margin: 4px 0 10px 0; font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;}
+        .badge-info { 
+            font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 800; color: #0b0f19; 
+            background: var(--main-neon); 
+            padding: 6px 16px; border-radius: 12px; display: inline-block; 
+            box-shadow: 0 0 15px var(--neon-glow); 
+            transition: background 0.8s ease; text-transform: uppercase; letter-spacing: 1px;
+        }
+        
+        .timer-container { position: absolute; top: 15px; right: 15px; display: flex; align-items: center; gap: 6px; z-index: 10; direction: ltr; }
+        .timer-box { 
+            background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); color: var(--main-neon); 
+            padding: 0 12px; height: 38px; display: flex; align-items: center; justify-content: center; 
+            border-radius: 12px; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 15px; 
+            transition: all 0.8s ease; text-shadow: 0 0 5px var(--main-neon);
+        }
+        .timer-box.danger { border-color: var(--error-color); color: var(--error-color); animation: pulseRed 0.8s infinite alternate; text-shadow: 0 0 5px var(--error-color);}
+        .hidden-timer { color: transparent !important; text-shadow: 0 0 8px rgba(255,255,255,0.3) !important; }
+
+        .timer-toggle-btn { 
+            background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); color: var(--main-neon); 
+            width: 30px; height: 30px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px; 
+            display: flex; align-items: center; justify-content: center; padding: 0; transition: all 0.3s;
+        }
+        .timer-toggle-btn:hover { background: rgba(255,255,255,0.2); }
+
+        @keyframes pulseRed { 0% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.6); } }
+        
+        .content-body { padding: 30px 25px; flex: 1; position: relative;}
+
+        #start-screen { text-align: center; }
+        .welcome-card { 
+            background: rgba(0,0,0,0.2); border-radius: 20px; padding: 30px; 
+            border: 1px solid var(--panel-border); margin-bottom: 25px; 
+            transition: border-color 0.8s ease; box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        .welcome-card h3 { font-size: 24px; margin-bottom: 12px; color: var(--main-neon); font-weight: 900; transition: color 0.8s ease; text-shadow: 0 0 8px var(--neon-glow);}
+        .welcome-card p { font-size: 16px; line-height: 1.6; color: var(--text-muted); font-weight: 600;}
+        
+        #time-attack-btn { 
+            background: rgba(239, 68, 68, 0.05); color: var(--error-color); 
+            border: 1px dashed var(--error-color); padding: 14px; border-radius: 14px; 
+            cursor: pointer; margin-bottom: 25px; font-weight: 800; font-size: 15px; width: 100%; transition: all 0.3s; 
+            font-family: 'Outfit', 'Cairo', sans-serif;
+        }
+        #time-attack-btn.active { background: var(--error-color); color: #fff; border-style: solid; box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
+
+        .avatar-grid { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;}
+        .avatar-option { 
+            font-size: 34px; padding: 12px 16px; background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; cursor: pointer; 
+            transition: all 0.3s; 
+        }
+        .avatar-option.selected { 
+            background: rgba(255,255,255,0.1); border-color: var(--main-neon); 
+            box-shadow: 0 0 15px var(--neon-glow); transform: translateY(-5px);
+        }
+        
+        .input-group input { 
+            width: 100%; padding: 16px 20px; border-radius: 14px; 
+            border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); 
+            color: #fff; font-size: 16px; outline: none; margin-bottom: 25px; 
+            font-weight: 700; text-align: center; transition: all 0.3s;
+        }
+        .input-group input:focus { border-color: var(--main-neon); box-shadow: 0 0 15px var(--neon-glow); }
+
+        #quiz-screen { display: none; }
+        
+        .stats-bar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(0,0,0,0.2); padding: 12px 20px; border-radius: 14px; 
+            border: 1px solid var(--panel-border); margin-bottom: 20px; 
+            direction: ltr; font-weight: 800; font-size: 15px; font-family: 'Outfit', 'Cairo', sans-serif;
+            transition: border-color 0.8s ease;
+        }
+        #player-badge { color: var(--main-neon); transition: color 0.8s ease; text-shadow: 0 0 8px var(--neon-glow);}
+        
+        .energy-bar-container { 
+            height: 12px; background: rgba(0,0,0,0.5); border-radius: 10px; 
+            border: 1px solid var(--panel-border); margin-bottom: 40px; position: relative; direction: ltr;
+            transition: border-color 0.8s ease;
+        }
+        .energy-bar-fill { 
+            height: 100%; background: var(--main-neon); 
+            width: 0%; border-radius: 8px; transition: width 0.5s ease-in-out, background 0.8s ease; 
+            box-shadow: 0 0 10px var(--main-neon);
+        }
+        
+        .running-avatar { 
+            position: absolute; top: -33px; left: 0%; transform: translateX(-50%);
+            font-size: 28px; transition: left 0.5s ease-in-out; z-index: 10; 
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+        }
+
+        .station-card { 
+            background: rgba(0,0,0,0.2); border-radius: 20px; padding: 25px 30px; 
+            border: 1px solid var(--panel-border); 
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.3); margin-bottom: 25px; 
+            display: flex; flex-direction: column; direction: ltr; position: relative;
+            transition: border-color 0.8s ease, box-shadow 0.8s ease;
+        }
+        
+        .question-text { font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 700; color: #fff; text-align: left; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 18px; line-height: 1.4;}
+        .btn-speak { 
+            background: rgba(255,255,255,0.05); color: var(--main-neon); border: 1px solid var(--main-neon); 
+            border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; 
+            align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+            transition: all 0.3s; box-shadow: 0 0 10px var(--neon-glow);
+        }
+        .btn-speak:hover { background: var(--main-neon); color: #0b0f19; transform: scale(1.1); }
+
+        .options-list { display: flex; flex-direction: column; gap: 12px; direction: ltr; }
+        
+        .option-item { 
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); 
+            border-left: 4px solid transparent; color: #e2e8f0; 
+            border-radius: 14px; padding: 15px 20px; cursor: pointer; 
+            font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 600; 
+            transition: all 0.3s ease; text-align: left; position: relative;
+            animation: fadeIn 0.3s ease-out forwards; opacity: 0; transform: translateY(10px);
+        }
+        .option-item:nth-child(1) { animation-delay: 0.05s; }
+        .option-item:nth-child(2) { animation-delay: 0.1s; }
+        .option-item:nth-child(3) { animation-delay: 0.15s; }
+        .option-item:nth-child(4) { animation-delay: 0.2s; }
+
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        .option-item:hover { background: rgba(255,255,255,0.08); border-left-color: #cbd5e1; transform: translateX(5px); }
+        .option-item.selected { 
+            background: rgba(0,0,0,0.4); border-color: var(--main-neon); border-left: 5px solid var(--main-neon);
+            color: #fff; box-shadow: inset 0 0 15px var(--neon-glow), 0 0 15px var(--neon-glow); 
+            transform: translateX(10px); font-weight: 800;
+        }
+
+        .click-particle { position: fixed; pointer-events: none; font-size: 20px; z-index: 9999; animation: flyOut 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; filter: drop-shadow(0 0 5px #fff);}
+        @keyframes flyOut { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.8) rotate(45deg); opacity: 0; } }
+
+        .action-btns { display: flex; justify-content: space-between; gap: 15px; direction: ltr; margin-top: 25px; }
+        
+        .btn { 
+            padding: 15px 24px; border-radius: 14px; font-weight: 800; font-size: 16px; 
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; 
+            font-family: 'Outfit', 'Cairo', sans-serif; transition: all 0.3s; 
+            text-transform: uppercase; letter-spacing: 1px; outline: none; border: none;
+        }
+        
+        .btn-primary { background: var(--main-neon); color: #0b0f19; box-shadow: 0 0 20px var(--neon-glow); width: 100%; font-size: 17px; transition: background 0.8s ease; }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        .btn-next { background: var(--main-neon); color: #0b0f19; flex: 1; transition: background 0.8s ease; font-size: 17px; box-shadow: 0 0 15px var(--neon-glow);}
+        .btn-next:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        .btn-prev { background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2); min-width: 130px; }
+        .btn-prev:hover:not(:disabled) { background: rgba(255,255,255,0.1); transform: translateY(-2px); border-color: var(--main-neon);}
+        .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; transform: none;}
+
+        .level-up-overlay { 
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+            background: rgba(15, 23, 42, 0.9); z-index: 9999; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; opacity: 0; pointer-events: none; 
+            transition: opacity 0.4s; backdrop-filter: blur(8px);
+        }
+        .level-up-overlay.active { opacity: 1; pointer-events: auto; }
+        .level-up-title-en {
+            font-family: 'Outfit', sans-serif; font-size: 42px; font-weight: 900; color: #fff;
+            text-shadow: 0 0 25px var(--main-neon); margin-top: 15px; letter-spacing: 2px;
+            transform: scale(0.5); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .level-up-title-ar {
+            font-family: 'Cairo', sans-serif; font-size: 26px; font-weight: 800; color: var(--text-muted);
+            margin-top: 5px;
+        }
+        .level-up-overlay.active .level-up-title-en { transform: scale(1); }
+
+        /* 🌟 فقاعة العبارات التفاعلية - تم ضبط محاذاة النص العربي 🌟 */
+        .cheer-bubble { 
+            position: fixed; bottom: -120px; right: 20px; 
+            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
+            border: 1px solid var(--panel-border); border-right: 5px solid var(--main-neon);
+            border-radius: 16px; padding: 15px 22px; display: flex; align-items: center; gap: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 999; 
+            transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.8s ease; direction: ltr; /* اتجاه عام يسار لليمين */
+        }
+        .cheer-bubble.show { bottom: 30px; }
+        .cheer-bubble img { width: 50px; height: 50px; object-fit: contain; border-radius: 10px; border: 2px solid var(--main-neon); padding: 3px; background: #ffffff; box-shadow: 0 0 8px var(--neon-glow);}
+        
+        .cheer-text { display: flex; flex-direction: column; gap: 4px; flex: 1;}
+        .cheer-en { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; color: #fff; text-align: left;}
+        /* تم إضافة direction: rtl لضمان عرض العربي بشكل سليم من اليمين لليسار داخل الفقاعة */
+        .cheer-ar { font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; color: var(--main-neon); text-align: right; direction: rtl; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 4px;}
+
+        .golden-avatar { filter: drop-shadow(0 0 15px var(--main-neon)) contrast(1.2); }
+        .badge-golden { background: var(--main-neon) !important; color: #0b0f19 !important; box-shadow: 0 0 20px var(--neon-glow) !important;}
+
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            header img, .result-actions, .energy-bar-container, .timer-container, .btn-speak, .cheer-bubble { display: none !important; }
+            body { background: #fff; color: #000;}
+            .main-container { box-shadow: none; border: 1px solid #ccc; background: #fff; }
+            .review-item, .explanation-box { border: 1px solid #ccc; background: #f8fafc; box-shadow: none;}
+        }
+
+        #result-screen { display: none; direction: rtl; }
+        .score-card { 
+            background: rgba(0,0,0,0.2); border-radius: 20px; padding: 35px 30px; 
+            text-align: center; margin-bottom: 25px; border: 1px solid var(--panel-border); 
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
+        }
+        
+        .score-circle { 
+            width: 140px; height: 140px; border-radius: 50%; 
+            border: 4px solid var(--main-neon); display: flex; align-items: center; justify-content: center; 
+            margin: 0 auto 15px; font-family: 'Outfit', sans-serif; font-size: 38px; font-weight: 900; 
+            color: #fff; background: rgba(0,0,0,0.5); direction: ltr; box-shadow: 0 0 30px var(--neon-glow), inset 0 0 20px var(--neon-glow);
+        }
+        #score-percent-text { font-family: 'Outfit', 'Cairo', sans-serif; font-size: 20px; font-weight: 900; color: var(--main-neon); margin-bottom: 12px; text-shadow: 0 0 8px var(--neon-glow);}
+        #student-display-name { color: #fff; font-size: 24px; margin-bottom: 15px; font-family: 'Cairo', sans-serif; font-weight: 800;}
+
+        .scratch-container { position: relative; display: inline-block; margin-top: 10px; border-radius: 14px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.5);}
+        .badge-award { 
+            display: inline-block; background: var(--main-neon); 
+            color: #0b0f19; padding: 12px 25px; font-weight: 900; font-size: 18px; min-width: 240px; min-height: 50px;
+            font-family: 'Outfit', 'Cairo', sans-serif;
+        }
+        #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; z-index: 5; touch-action: none; }
+
+        /* 🌟 زر الفيسبوك برابط صفحتك 🌟 */
+        .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .result-actions .btn { width: 100%; font-size: 15px; padding: 16px; border-radius: 14px;}
+        
+        #cert-btn { grid-column: span 2; background: var(--main-neon); color: #0b0f19; box-shadow: 0 0 15px var(--neon-glow);}
+        
+        .btn-facebook { grid-column: span 2; background: #1877F2 !important; color: #fff !important; border: none !important; box-shadow: 0 6px 15px rgba(24, 119, 242, 0.3) !important;}
+        .btn-facebook:hover { background: #166fe5 !important; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(24, 119, 242, 0.4) !important;}
+
+        .btn-whatsapp { background: rgba(16, 185, 129, 0.1) !important; color: #10b981 !important; border: 1px solid #10b981 !important;}
+        .btn-whatsapp:hover { background: #10b981 !important; color: #fff !important; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4) !important;}
+        .btn-print { background: rgba(255,255,255,0.05) !important; color: #fff !important; border: 1px solid rgba(255,255,255,0.2) !important;}
+        .btn-reload { grid-column: span 2; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2);}
+
+        .review-item { 
+            background: rgba(255,255,255,0.03); border-radius: 16px; padding: 22px; margin-bottom: 18px; 
+            border: 1px solid rgba(255,255,255,0.1); text-align: left; direction: ltr; 
+        }
+        .review-item.is-correct { border-left: 6px solid #10b981; background: linear-gradient(90deg, rgba(16,185,129,0.05), transparent);}
+        .review-item.is-wrong { border-left: 6px solid #ef4444; background: linear-gradient(90deg, rgba(239,68,68,0.05), transparent);}
+        
+        .explanation-box { 
+            background: rgba(0,0,0,0.3); border-radius: 12px; padding: 15px; margin-top: 15px; 
+            border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 8px; 
+        }
+        .explanation-box .exp-en { direction: ltr; text-align: left; color: var(--main-neon); font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700;}
+        .explanation-box .exp-ar { direction: rtl; text-align: right; color: #cbd5e1; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 8px; font-weight: 800; font-size: 15px; line-height: 1.6; }
+        
+        @media (max-width: 600px) {
+            .result-actions { grid-template-columns: 1fr; }
+            #cert-btn, .btn-facebook, .btn-reload { grid-column: span 1; }
+            .action-btns { flex-direction: column-reverse; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body id="main-body" class="theme-line1">
+
+<div class="level-up-overlay" id="level-up-overlay">
+    <div style="font-size: 80px; filter: drop-shadow(0 0 20px currentColor);" id="level-icon">🚄</div>
+    <div class="level-up-title-en" id="level-title-en">Line 1: Novice</div>
+    <div class="level-up-title-ar" id="level-title-ar">الخط 1: المبتدئ</div>
+</div>
+
+<div class="cheer-bubble" id="cheer-bubble">
+    <img src="https://lh3.googleusercontent.com/d/1wT3vGrxgTjGJjsVZ_N9GGFmQAwYlFEF0" alt="Mr. Ayman">
+    <div class="cheer-text">
+        <div class="cheer-en" id="cheer-en">Perfect Routine!</div>
+        <div class="cheer-ar" id="cheer-ar">روتين مثالي!</div>
+    </div>
+</div>
+
+<div class="main-container" id="app-container">
+    <header>
+        <div class="timer-container" id="timer-container" style="display: none;">
+            <button type="button" class="timer-toggle-btn" id="btn-timer-view" onclick="toggleTimerView()">👁️</button>
+            <div class="timer-box" id="timer-box">⏱️ <span id="timer-text">20:00</span></div>
+        </div>
+
+        <img src="https://lh3.googleusercontent.com/d/1wT3vGrxgTjGJjsVZ_N9GGFmQAwYlFEF0" alt="Mr. Ayman Kamel Logo" onclick="triggerEasterEgg()">
+        
+        <h1>Mr. Ayman Kamel</h1>
+        <p>English Language Educator</p>
+        <div class="badge-info" id="top-badge">🚄 The Routine Express 🚄</div>
+    </header>
+
+    <div class="content-body">
+        <div id="start-screen">
+            <div class="welcome-card">
+                <h3>👋 أهلاً بك في قطار العادات السريع!</h3>
+                <p>أمامك <b>20 محطة متدرجة الصعوبة</b> في قواعد المضارع البسيط. ستسافر عبر 5 خطوط مترو لتصل للقمة الأسطورية.. جاهز للانطلاق؟</p>
+            </div>
+            
+            <button type="button" id="time-attack-btn" onclick="toggleTimeAttack()">⏳ وضع القطار السريع (15ث): معطل</button>
+
+            <h4 style="color: #f8fafc; font-weight: 800; margin-bottom: 15px;">اختر تذكرتك للرحلة:</h4>
+            <div class="avatar-grid">
+                <div class="avatar-option selected" onclick="selectAvatar(this, '🚄')">🚄</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🧳')">🧳</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🎫')">🎫</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '👨‍✈️')">👨‍✈️</div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="سجل اسمك في دفتر المحطة هنا..." autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startQuiz()">انطلاق الرحلة 🚀</button>
+        </div>
+
+        <div id="quiz-screen">
+            <div class="stats-bar">
+                <span id="player-badge">🚄 Line 1: Green (المبتدئ)</span>
+                <span id="progress-count">Station: 1 / 20</span>
+            </div>
+
+            <div class="energy-bar-container">
+                <div class="energy-bar-fill" id="energy-bar"></div>
+                <div class="running-avatar" id="running-avatar">🚄</div>
+            </div>
+
+            <div class="station-card" id="q-box">
+                <div class="question-text">
+                    <span id="question-text">--</span>
+                    <button type="button" class="btn-speak" onclick="speakQuestion()">🔊</button>
+                </div>
+                <div class="options-list" id="options-list"></div>
+            </div>
+
+            <div class="action-btns">
+                <button type="button" class="btn btn-prev" id="prev-btn" onclick="prevQuestion()" disabled>⬅ Previous</button>
+                <button type="button" class="btn btn-next" id="next-btn" onclick="nextQuestion()">Next ➔</button>
+                <button type="button" class="btn btn-primary" id="submit-btn" onclick="confirmSubmit()" style="display: none; width: auto;">Finish Journey 🏁</button>
+            </div>
+        </div>
+
+        <div id="result-screen">
+            <div class="score-card">
+                <div class="score-circle" id="score-percentage">0 / 20</div>
+                <div id="score-percent-text">Accuracy: 0%</div>
+                
+                <h2 id="student-display-name"></h2>
+                
+                <div class="scratch-container">
+                    <div id="badge-award-box" class="badge-award">الرتبة النهائية</div>
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+
+                <p id="score-details" style="font-size: 16px; font-weight: 800; margin-top: 20px; color: #e2e8f0;"></p>
+            </div>
+            <div class="result-actions">
+                <button type="button" class="btn btn-facebook" onclick="window.open('https://www.facebook.com/AymanKamelOfficial', '_blank')">👍 تابع صفحتنا على فيسبوك</button>
+                <button type="button" class="btn" id="cert-btn" onclick="downloadCertificate()" style="display: none;">📜 استخراج تذكرة التميز الذهبية</button>
+                <button type="button" class="btn btn-whatsapp" onclick="shareToWhatsApp()">💬 أرسل التقرير لمدير المحطة (واتساب)</button>
+                <button type="button" class="btn btn-print" onclick="window.print()">🖨️ طباعة تذاكر الرحلة PDF</button>
+                <button type="button" class="btn btn-reload" onclick="location.reload()">🔄 إعادة الرحلة من جديد</button>
+            </div>
+            <h3 style="text-align: right; color: var(--main-neon); margin-top: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">📂 مراجعة المحطات والقاعدة:</h3>
+            <div id="review-list" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const EMAILJS_SERVICE_ID = "service_uu1lnnq";
+const EMAILJS_PUBLIC_KEY = "KUgWaj4LYP2IAcRuZ";
+const EMAILJS_TEMPLATE_ID = "template_vlyjktl";
+(function(){ if (typeof emailjs !== 'undefined') emailjs.init(EMAILJS_PUBLIC_KEY); })();
+
+let audioCtx = null;
+function initAudio() {
+    if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playTone(freq, type, duration) {
+    try {
+        initAudio();
+        let osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + duration);
+    } catch(e){}
+}
+function soundClick() { playTone(550, 'sine', 0.1); }
+function soundWrongTime() { playTone(180, 'sawtooth', 0.3); setTimeout(()=>playTone(130, 'sawtooth', 0.4), 200); }
+function soundBossWin() { [523, 659, 783, 1046, 1318].forEach((f,i)=> setTimeout(()=>playTone(f,'square',0.15), i*100)); }
+function soundLevelUp() { [440, 554, 659, 880].forEach((f,i)=> setTimeout(()=>playTone(f,'square',0.15), i*120)); }
+
+function speakQuestion() {
+    if ('speechSynthesis' in window) {
+        let text = quizData[currentQuestion].q.replace(/_+/g, "blank");
+        let msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'en-US';
+        msg.rate = 0.85;
+        window.speechSynthesis.speak(msg);
+    }
+}
+
+function initScratchCard() {
+    const container = document.getElementById("badge-award-box");
+    const canvas = document.getElementById("scratch-canvas");
+    const ctx = canvas.getContext("2d");
+    
+    canvas.width = container.offsetWidth;
+    canvas.height = container.offsetHeight;
+    
+    ctx.fillStyle = "#334155"; 
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.font = "bold 16px 'Cairo', sans-serif";
+    ctx.fillStyle = "#f8fafc";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("🪄 اخدش هنا لكشف تذكرتك!", canvas.width/2, canvas.height/2);
+    
+    let isDrawing = false;
+    function scratch(e) {
+        if(!isDrawing) return;
+        e.preventDefault();
+        let rect = canvas.getBoundingClientRect();
+        let x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+        let y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+        
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 20, 0, Math.PI*2);
+        ctx.fill();
+    }
+    
+    canvas.onmousedown = () => isDrawing = true;
+    canvas.ontouchstart = () => isDrawing = true;
+    canvas.onmouseup = () => isDrawing = false;
+    canvas.ontouchend = () => isDrawing = false;
+    canvas.onmousemove = scratch;
+    canvas.ontouchmove = scratch;
+}
+
+const cheers = [
+    {en: "⚙️ Perfect Routine! 🤩", ar: "روتين مثالي وإجابة دقيقة!"},
+    {en: "⏰ Right on Time! 😎", ar: "في الميعاد المظبوط يا بطل!"},
+    {en: "🛤️ On the Right Track! 🥳", ar: "القطار على المسار الصحيح!"},
+    {en: "🎫 Ticket Validated! 🎫", ar: "تذكرة عبور صحيحة 100%!"},
+    {en: "⚡ Full Speed Ahead! ⚡", ar: "بأقصى سرعة نحو القمة!"},
+    {en: "🔥 You're on Fire! 🔥", ar: "أداؤك ناري ومشتعل اليوم!"},
+    {en: "💎 Crystal Clear! 💎", ar: "قاعدة واضحة زي الشمس بالنسبة لك!"},
+    {en: "🚉 Next Station: Success! 🚉", ar: "المحطة القادمة: التفوق!"},
+    {en: "🛡️ Solid Foundation! 🛡️", ar: "أساس متين في اللغة! ممتاز!"},
+    {en: "🏆 Level Conquered! 🏆", ar: "لقد اكتسحت هذا الخط بجدارة!"}
+];
+
+function triggerTeacherCheer() {
+    const bubble = document.getElementById("cheer-bubble");
+    const cheer = cheers[Math.floor(Math.random() * cheers.length)];
+    document.getElementById("cheer-en").innerText = cheer.en;
+    document.getElementById("cheer-ar").innerText = cheer.ar;
+    bubble.classList.add("show");
+    setTimeout(() => { bubble.classList.remove("show"); }, 3500);
+}
+
+let logoClicks = 0, logoClickTimer, isMaxPower = false;
+function triggerEasterEgg() {
+    logoClicks++;
+    clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+    
+    if(logoClicks >= 5 && !isMaxPower) {
+        isMaxPower = true;
+        soundLevelUp();
+        alert("⚡ تم تفعيل القطار السري للأستاذ أيمن! ⚡");
+        document.getElementById("running-avatar").classList.add("golden-avatar");
+        document.getElementById("top-badge").classList.add("badge-golden");
+        document.getElementById("top-badge").innerText = "👑 Bullet Train Master 👑";
+        logoClicks = 0;
+    }
+}
+
+const rawData = [
+    { q: "1. She ______ English every single day.", options: ["study", "studies", "studying", "studied"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Singular subjects (She) take verb + 'es/ies'.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> مع الفاعل المفرد (She) بنضيف للفعل ies.</div>", level: 1 },
+    { q: "2. They ______ to school by bus.", options: ["goes", "going", "go", "went"], answer: 2, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Plural subjects (They) take the base form of the verb.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> الفاعل جمع (They) يبقى ينزل الفعل سادة بدون إضافات (go).</div>", level: 1 },
+    { q: "3. He ______ like drinking coffee in the evening.", options: ["don't", "doesn't", "isn't", "aren't"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Negative sentence for singular subject uses 'doesn't + base verb'.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> نفي المفرد في المضارع البسيط بيكون بـ (doesn't).</div>", level: 1 },
+    { q: "4. Do you ______ in Cairo?", options: ["lives", "living", "lived", "live"], answer: 3, exp: "<div class='exp-en'>💡 <b>Explanation:</b> After 'Do/Does', always use the base verb.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> بعد Do و Does لازم ييجي الفعل في المصدر (live).</div>", level: 1 },
+
+    { q: "5. He always ______ early on weekdays.", options: ["wake up", "wakes up", "waking up", "woke up"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Adverbs of frequency (always) come before the main verb, which takes 's' for singular.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> كلمة always بتيجي قبل الفعل الأخير اللي لازم ياخد s مع المفرد.</div>", level: 2 },
+    { q: "6. She rarely ______ fast food.", options: ["eats", "eat", "eating", "ate"], answer: 0, exp: "<div class='exp-en'>💡 <b>Explanation:</b> 'Rarely' is a frequency adverb; singular subject takes 'eats'.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> كلمة rarely بتدل على المضارع، والفاعل She مفرد فياخد (eats).</div>", level: 2 },
+    { q: "7. Where ______ your parents work?", options: ["does", "do", "are", "is"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> 'Your parents' is plural, so we use 'do' in the question.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> ركز! parents (والداك) جمع، فياخدوا الفعل المساعد (do).</div>", level: 2 },
+    { q: "8. My sister ______ her homework before dinner.", options: ["do", "does", "doing", "done"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Singular subject (My sister) takes 'does'.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> أختي مفرد، والفعل الأساسي بتاعها هو (does).</div>", level: 2 },
+
+    { q: "9. Ahmed is never late; he ______ punctual.", options: ["is always", "always is", "was always", "always was"], answer: 0, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Adverbs of frequency come AFTER verb 'to be' (is always).</div><div class='exp-ar'>✨ <b>الخلاصة:</b> قاعدة دهب: ظروف التكرار بتيجي بـعـد Verb to be (is always) مش قبله!</div>", level: 3 },
+    { q: "10. She ______ her teeth twice a day.", options: ["brush", "brushs", "brushes", "brushing"], answer: 2, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Verbs ending in -sh take '-es' with singular subjects.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> الأفعال المنتهية بـ sh بنحط لها es مع المفرد.</div>", level: 3 },
+    { q: "11. This soup ______ delicious!", options: ["is tasting", "tastes", "taste", "tasted"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Stative verbs (taste) are used in simple tenses, not continuous.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> أفعال الحواس والحالة (taste) بتيجي مضارع بسيط مش مستمر!</div>", level: 3 },
+    { q: "12. How often ______ your grandparents?", options: ["you visit", "do you visit", "are you visiting", "does you visit"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Question structure: How often + do + subject + base verb.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> بعد How often بنحط الفعل المساعد (do) ثم الفاعل ثم المصدر.</div>", level: 3 },
+
+    { q: "13. Everyone in the class ______ the answer to this question.", options: ["know", "knows", "is knowing", "are knowing"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> 'Everyone' takes a singular verb and 'know' is a stative verb.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> تركة مهمة: Everyone بتتعامل معاملة المفرد وفعل know من أفعال حالة.</div>", level: 4 },
+    { q: "14. Heat ______ ice into water.", options: ["melt", "melts", "is melting", "melted"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Scientific facts use Present Simple. Uncountable 'Heat' is singular.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> الحقائق العلمية مضارع بسيط والحرارة اسم لا يعاد فياخد s.</div>", level: 4 },
+    { q: "15. Neither of my brothers ______ meat.", options: ["eat", "eats", "is eating", "are eating"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> 'Neither of + plural noun' takes a singular verb in formal English.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> قاعدة ممتازة: Neither of بياخد دايماً فعل مفرد (eats).</div>", level: 4 },
+    { q: "16. If you ______ water to 100°C, it boils.", options: ["heat", "heats", "heated", "will heat"], answer: 0, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Zero conditional (scientific facts): If + Present Simple, Present Simple.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> الحالة الصفريّة لقاعدة If (حقائق) تتكون من مضارع بسيط في الطرفين.</div>", level: 4 },
+
+    { q: "17. The plane to London ______ off at 6:00 AM tomorrow morning.", options: ["will take", "is taking", "takes", "took"], answer: 2, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Present Simple is used for future official fixed timetables.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> جداول المواعيد الثابتة والرسمية في المستقبل بتستخدم مضارع بسيط (takes)!</div>", level: 5 },
+    { q: "18. The doctor won't leave until the patient ______ asleep.", options: ["fall", "falls", "will fall", "is falling"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> After time conjunctions (until) referring to the future, use Present Simple.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> بعد الروابط الزمنية (until) ييجي مضارع بسيط حتى لو الجملة الثانية مستقبل!</div>", level: 5 },
+    { q: "19. The new movie ______ at 9:00 PM tonight according to the cinema guide.", options: ["starts", "start", "will start", "is starting"], answer: 0, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Fixed public schedules (cinema guide) require Present Simple.</div><div class='exp-ar'>✨ <b>الخلاصة:</b> جدول مواعيد السنيما يعتبر timetable ثابت فياخد مضارع بسيط.</div>", level: 5 },
+    { q: "20. As soon as she ______ her exam results, she will call us.", options: ["get", "gets", "will get", "is getting"], answer: 1, exp: "<div class='exp-en'>💡 <b>Explanation:</b> Time clause: As soon as + Present Simple -> Future (will).</div><div class='exp-ar'>✨ <b>الخلاصة:</b> بعد الرابط الزمني (As soon as) ييجي مضارع بسيط (gets) والطرف الآخر مستقبل.</div>", level: 5 }
+];
+
+let quizData = [];
+let currentQuestion = 0, userAnswers = {}, studentName = "", selectedAvatar = '🚄';
+let totalSeconds = 20 * 60, qTimeLeft = 15, timerInterval = null, isTimeAttack = false;
+
+function shuffleOptions() {
+    quizData = JSON.parse(JSON.stringify(rawData));
+    quizData.forEach(item => {
+        let correctText = item.options[item.answer];
+        item.options.sort(() => Math.random() - 0.5); 
+        item.answer = item.options.indexOf(correctText);
+    });
+}
+
+function toggleTimeAttack() {
+    isTimeAttack = !isTimeAttack;
+    const btn = document.getElementById("time-attack-btn");
+    if(isTimeAttack) {
+        btn.classList.add("active");
+        btn.innerText = "🔥 وضع القطار السريع: مُفعّل (15ث للسؤال)";
+        soundClick();
+    } else {
+        btn.classList.remove("active");
+        btn.innerText = "⏳ وضع القطار السريع: معطل";
+        soundClick();
+    }
+}
+
+function spawnParticles(e) {
+    const x = e.clientX, y = e.clientY;
+    for(let i=0; i<6; i++) {
+        let p = document.createElement('div');
+        p.className = 'click-particle';
+        p.innerText = ['✨', '🚄', '⚡', '🎫'][Math.floor(Math.random()*4)];
+        p.style.left = x + 'px'; p.style.top = y + 'px';
+        p.style.setProperty('--dx', (Math.random() * 100 - 50) + 'px');
+        p.style.setProperty('--dy', (Math.random() * 100 - 50) + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 600);
+    }
+}
+
+function selectAvatar(el, avatar) {
+    document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedAvatar = avatar;
+    soundClick();
+}
+
+function toggleTimerView() { 
+    document.getElementById("timer-text").classList.toggle("hidden-timer"); 
+    soundClick(); 
+}
+
+function startQuiz() {
+    const input = document.getElementById("studentName").value.trim();
+    if (!input) { alert("احجز تذكرتك بكتابة اسمك أولاً يا بطل!"); return; }
+    studentName = input;
+    
+    shuffleOptions(); 
+    soundClick();
+    
+    document.getElementById("start-screen").style.display = "none";
+    document.getElementById("quiz-screen").style.display = "block";
+    document.getElementById("timer-container").style.display = "flex";
+    
+    startTimer();
+    loadQuestion();
+}
+
+const levelsInfo = [
+    { titleAr: "الخط 1: الأخضر (مبتدئ)", titleEn: "Line 1: Green (Novice)", class: "theme-line1", icon: "🟢" },
+    { titleAr: "الخط 2: الأزرق (متوسط)", titleEn: "Line 2: Blue (Challenger)", class: "theme-line2", icon: "🔵" },
+    { titleAr: "الخط 3: البنفسجي (متقدم)", titleEn: "Line 3: Purple (Pro)", class: "theme-line3", icon: "🟣" },
+    { titleAr: "الخط 4: الأحمر (خبير)", titleEn: "Line 4: Red (Expert)", class: "theme-line4", icon: "🔴" },
+    { titleAr: "الخط 5: الذهبي (أسطوري)", titleEn: "Line 5: Gold (Legendary)", class: "theme-line5", icon: "🟡" }
+];
+
+function updateWorldTheme() {
+    let levelIndex = Math.floor(currentQuestion / 4);
+    if(levelIndex > 4) levelIndex = 4;
+    
+    document.body.className = levelsInfo[levelIndex].class;
+    document.getElementById("player-badge").innerHTML = `${selectedAvatar} ${levelsInfo[levelIndex].titleEn}`;
+}
+
+function showLevelUp(levelIndex) {
+    soundLevelUp();
+    const overlay = document.getElementById("level-up-overlay");
+    document.getElementById("level-icon").innerText = levelsInfo[levelIndex].icon;
+    document.getElementById("level-title-en").innerText = levelsInfo[levelIndex].titleEn;
+    document.getElementById("level-title-ar").innerText = levelsInfo[levelIndex].titleAr;
+    
+    overlay.classList.add("active");
+    setTimeout(() => { overlay.classList.remove("active"); }, 1600);
+}
+
+function loadQuestion() {
+    updateWorldTheme();
+
+    if(isTimeAttack) {
+        qTimeLeft = 15; 
+        document.getElementById("timer-box").classList.remove("danger");
+    }
+
+    const item = quizData[currentQuestion];
+    document.getElementById("question-text").innerText = item.q;
+
+    const optionsList = document.getElementById("options-list");
+    optionsList.innerHTML = "";
+
+    item.options.forEach((opt, oIndex) => {
+        const div = document.createElement("div");
+        div.className = "option-item";
+        if (userAnswers[currentQuestion] === oIndex) div.classList.add("selected");
+        div.innerHTML = `<span style="direction: ltr; display: inline-block;"><b>${String.fromCharCode(65 + oIndex)}.</b> ${opt}</span>`;
+        div.onclick = (e) => selectOption(oIndex, e);
+        optionsList.appendChild(div);
+    });
+
+    const total = quizData.length;
+    const progressPercent = Math.round(((currentQuestion + 1) / total) * 100);
+    
+    document.getElementById("progress-count").innerText = `Station: ${currentQuestion + 1} / ${total}`;
+    
+    document.getElementById("energy-bar").style.width = `${progressPercent}%`;
+    document.getElementById("running-avatar").innerText = selectedAvatar;
+    document.getElementById("running-avatar").style.left = `${progressPercent}%`;
+
+    document.getElementById("prev-btn").disabled = currentQuestion === 0;
+    if(isTimeAttack) document.getElementById("prev-btn").style.display = "none";
+
+    document.getElementById("next-btn").style.display = (currentQuestion === total - 1) ? "none" : "inline-flex";
+    document.getElementById("submit-btn").style.display = (currentQuestion === total - 1) ? "inline-flex" : "none";
+}
+
+function selectOption(oIndex, e) {
+    soundClick();
+    spawnParticles(e);
+    userAnswers[currentQuestion] = oIndex;
+    loadQuestion();
+}
+
+function nextQuestion(force = false) {
+    if (!force && userAnswers[currentQuestion] === undefined) { alert("يجب اختيار إجابة للانتقال للمحطة التالية!"); return; }
+    soundClick();
+    if (currentQuestion < quizData.length - 1) { 
+        currentQuestion++;
+        
+        if (currentQuestion % 4 === 0) {
+            let nextLevelIndex = currentQuestion / 4;
+            showLevelUp(nextLevelIndex);
+            setTimeout(() => { loadQuestion(); }, 1600); 
+        } else {
+            loadQuestion();
+            if ([3, 7, 11, 15].includes(currentQuestion) && !isTimeAttack) triggerTeacherCheer();
+        }
+    }
+}
+
+function prevQuestion() { soundClick(); if (currentQuestion > 0) { currentQuestion--; loadQuestion(); } }
+
+function startTimer() {
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        if(isTimeAttack) {
+            qTimeLeft--;
+            document.getElementById("timer-text").innerText = `00:${qTimeLeft<10?'0'+qTimeLeft:qTimeLeft}`;
+            if (qTimeLeft <= 5) document.getElementById("timer-box").classList.add("danger");
+            if (qTimeLeft <= 0) {
+                soundWrongTime();
+                userAnswers[currentQuestion] = -1; 
+                if(currentQuestion < quizData.length - 1) nextQuestion(true);
+                else calculateScore();
+            }
+        } else {
+            totalSeconds--;
+            let m = Math.floor(totalSeconds / 60), s = totalSeconds % 60;
+            document.getElementById("timer-text").innerText = `${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+            if (totalSeconds <= 120) document.getElementById("timer-box").classList.add("danger");
+            if (totalSeconds <= 0) { clearInterval(timerInterval); calculateScore(); }
+        }
+    }, 1000);
+}
+
+function confirmSubmit() {
+    if(isTimeAttack) { calculateScore(); return; } 
+    let un = quizData.filter((_, i) => userAnswers[i] === undefined).length;
+    if (un > 0) { 
+        if(confirm(`⚠️ تركت ${un} محطات بدون إجابة! هل تريد حقاً إنهاء الرحلة؟`)) {
+            calculateScore(); 
+        }
+    } else {
+        calculateScore();
+    }
+}
+
+function calculateScore() {
+    try {
+        clearInterval(timerInterval);
+        document.body.className = "theme-line2"; 
+
+        let score = 0;
+        const reviewList = document.getElementById("review-list");
+        reviewList.innerHTML = "";
+
+        quizData.forEach((item, index) => {
+            const isCorrect = userAnswers[index] === item.answer;
+            if (isCorrect) score++;
+            
+            let userOptText = "لم يتم الحل ❌";
+            if (userAnswers[index] !== undefined && userAnswers[index] !== -1) {
+                userOptText = item.options[userAnswers[index]];
+            }
+            const correctOpt = item.options[item.answer];
+
+            const div = document.createElement("div");
+            div.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+            div.innerHTML = `<div style="font-weight:800;font-size:16px;margin-bottom:8px; direction: ltr; color: #f8fafc;">${item.q}</div>
+                <div style="direction: rtl; color: #cbd5e1;">إجابتك: <b style="color:${isCorrect?'#10b981':'#ef4444'}; direction: ltr; display: inline-block;">${userOptText}</b></div>
+                ${!isCorrect ? `<div style="color:#10b981;font-weight:800;margin-top:4px; direction: rtl;">الإجابة الصحيحة: <span style="direction: ltr; display: inline-block;">${correctOpt}</span></div>` : ''}
+                <div class="explanation-box">${item.exp}</div>`;
+            reviewList.appendChild(div);
+        });
+
+        const percent = Math.round((score / quizData.length) * 100);
+        window.finalScore = score; window.finalPercent = percent;
+
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("timer-container").style.display = "none";
+        
+        let displayAv = isMaxPower ? "🌟" : selectedAvatar;
+        document.getElementById("student-display-name").innerText = `${displayAv} المسافر / ${studentName}`;
+        
+        document.getElementById("score-percentage").innerText = `${score} / 20`;
+        document.getElementById("score-percent-text").innerText = `Accuracy: ${percent}%`;
+        
+        let modTxt = isTimeAttack ? " (القطار السريع 🔥)" : "";
+        document.getElementById("score-details").innerText = `وصلت لنهاية المسار بنجاح! ${modTxt}`;
+
+        let badge = percent >= 90 ? "👑 أسطورة القطار (Legendary)" : percent >= 75 ? "🔥 خبير محترف (Expert)" : "🌱 مسافر مبتدئ (Novice)";
+        if(isMaxPower) badge = "👑 Bullet Train Master 👑";
+        document.getElementById("badge-award-box").innerText = badge;
+        
+        if (percent >= 80) {
+            document.getElementById("cert-btn").style.display = "inline-flex";
+        }
+        
+        document.getElementById("result-screen").style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => initScratchCard(), 100);
+
+        if(typeof emailjs !== 'undefined') {
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                quiz_name: "قطار العادات - المضارع البسيط (Routine Express)",
+                student_name: `${selectedAvatar} ${studentName}`, 
+                score: `${score}/20`, 
+                percentage: `${percent}%`, 
+                date_time: new Date().toLocaleString('ar-EG')
+            });
+        }
+        if (percent >= 80 && typeof confetti === 'function') confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 }, colors: ['#3b82f6', '#10b981', '#f59e0b'] });
+        
+    } catch(e) {
+        console.error("حدث خطأ في حساب النتيجة:", e);
+    }
+}
+
+function shareToWhatsApp() {
+    let mode = isTimeAttack ? " (القطار السريع 🔥)" : "";
+    let txt = `🚄 The Routine Express: Present Simple\n👤 المسافر: ${selectedAvatar} ${studentName}\n📊 النتيجة: ${finalScore}/20 (${finalPercent}%)${mode}\n✨ وصلت للمحطة النهائية بنجاح يا مستر أيمن! 🚀`;
+    window.open(`https://wa.me/201284749899?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+function downloadCertificate() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1000;
+    canvas.height = 700;
+    const ctx = canvas.getContext('2d');
+
+    const grd = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grd.addColorStop(0, "#0f172a"); 
+    grd.addColorStop(1, "#1e293b");
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "#3b82f6";
+    ctx.lineWidth = 12;
+    ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(45, 45, canvas.width - 90, canvas.height - 90);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#10b981";
+    ctx.font = "bold 45px Arial, sans-serif";
+    ctx.fillText("🚄 Certificate of English Mastery 🚄", canvas.width / 2, 120);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "30px Arial, sans-serif";
+    ctx.fillText("This golden ticket is presented to the elite passenger:", canvas.width / 2, 220);
+
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = "bold 60px Arial, sans-serif";
+    let displayAv = isMaxPower ? "🌟" : selectedAvatar;
+    ctx.fillText(displayAv + " " + studentName, canvas.width / 2, 320);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "25px Arial, sans-serif";
+    ctx.fillText("For completing the 5-Line Routine Express with a score of", canvas.width / 2, 420);
+
+    ctx.fillStyle = "#10b981"; 
+    ctx.font = "bold 55px Arial, sans-serif";
+    ctx.fillText(`${finalScore} / 20  (${finalPercent}%)`, canvas.width / 2, 500);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "22px Arial, sans-serif";
+    ctx.fillText("Station Manager: Mr. Ayman Kamel", canvas.width / 2, 600);
+    
+    let dateObj = new Date();
+    let dateString = dateObj.toLocaleDateString('en-GB');
+    ctx.font = "18px Arial, sans-serif";
+    ctx.fillText("Date of Arrival: " + dateString, canvas.width / 2, 640);
+
+    const link = document.createElement('a');
+    link.download = `Express_Ticket_${studentName}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+}
+</script>
+
+</body>
+</html>
